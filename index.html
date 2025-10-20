@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himani Banga - Portfolio</title>
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            /* Dark Purple Theme (Default) */
+            --bg-color: #1a0f26; /* Darker Purple */
+            --primary-color: #2e1a47; /* Medium Dark Purple */
+            --secondary-color: #432b6b; /* Lighter Dark Purple */
+            --text-color: #e0d0f0; /* Light Purple-Grey */
+            --accent-color: #a06cd5; /* Vibrant Purple */
+            --hover-color: #8a4ed0; /* Slightly darker accent */
+
+            /* Light Theme Variables (will be swapped) */
+            --light-bg-color: #f8f0ff; /* Very Light Purple */
+            --light-primary-color: #e6d9f2; /* Light Purple */
+            --light-secondary-color: #d1c0e3; /* Medium Light Purple */
+            --light-text-color: #332244; /* Darker text */
+            --light-accent-color: #a06cd5; /* Keep accent same for brand */
+            --light-hover-color: #8a4ed0;
+        }
+
+        /* Class for light theme */
+        body.light-theme {
+            --bg-color: var(--light-bg-color);
+            --primary-color: var(--light-primary-color);
+            --secondary-color: var(--light-secondary-color);
+            --text-color: var(--light-text-color);
+            --accent-color: var(--light-accent-color);
+            --hover-color: var(--light-hover-color);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Enables smooth scrolling */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transition */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.5rem; }
+        p { margin-bottom: 15px; }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--hover-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--primary-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            border-bottom: 1px solid var(--secondary-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color); /* Adjusted for theme */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--hover-color);
+        }
+
+        /* Theme Toggle Button */
+        #theme-toggle {
+            background: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #theme-toggle:hover {
+            background: var(--hover-color);
+            color: #fff;
+        }
+
+        #theme-toggle .icon {
+            font-size: 1.1em;
+            line-height: 1; /* Ensure icon is vertically centered */
+        }
+        
+        /* --- Hero Section --- */
+        #hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #hero h1 {
+            color: var(--text-color); /* Changed to text-color for better contrast */
+        }
+
+        #hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- About Section --- */
+        #about {
+            text-align: center;
+        }
+
+        #about p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        #about img.profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--accent-color);
+        }
+
+        /* --- Interests Section --- */
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .interest-card {
+            background: var(--primary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            padding: 25px;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .interest-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0; /* Removed bottom margin for this specific card */
+        }
+        
+        /* --- NEW: Gallery Slider Section --- */
+        #gallery {
+            text-align: center;
+        }
+        
+        .slider-container {
+            max-width: 900px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden; /* This hides the other slides */
+            border-radius: 8px;
+            background: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out; /* This creates the slide animation */
+        }
+
+        .slide {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 500px; /* Fixed height for all slides */
+            object-fit: contain;/*nsures  covers the area, may crop */
+            display: block;
+        }
+        
+        .slide-caption {
+            padding: 15px;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-color);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(46, 26, 71, 0.7); /* Semi-transparent purple */
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        #prev-btn {
+            left: 10px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        #next-btn {
+            right: 10px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            font-size: 1.2rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--hover-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: var(--primary-color);
+            margin-top: 40px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            
+            header .container {
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                padding: 10px 0;
+            }
+
+            nav ul li {
+                margin: 0 12px;
+            }
+            
+            #hero {
+                height: auto;
+                padding: 80px 0;
+            }
+
+            #theme-toggle {
+                margin-top: 15px;
+                margin-left: 0; /* Center toggle on small screens */
+            }
+
+            header .container {
+                flex-wrap: wrap; /* Allow items to wrap */
+                justify-content: center; /* Center items when wrapped */
+            }
+
+            .slide img {
+                height: 300px; /* Shorter height for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Himani Banga</div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#interests">Interests</a></li>
+                    <li><a href="#gallery">Gallery</a></li> <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle dark and light theme">
+                <span class="icon">☀️</span> Dark Theme
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Hi, I'm Himani Banga</h1>
+            <p class="subtitle">B.A. (Hons) Psychology Student | German Language Proficiency</p>
+            <a href="#interests" class="btn">View My Interests</a>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <img src="propic.png" alt="Profile Picture" class="profile-pic">
+                <p>
+                    Hello! I'm Himani Banga, a passionate 2nd-year B.A. (Hons) Psychology student at
+                    Zakir Husain Delhi College. I specialize in psychology and also have a proficiency
+                    in the German language. My goal is to explore the fascinating intersection
+                    of human behavior and cross-cultural communication.
+                    When I'm not studying, I enjoy [Your Hobby - e.g., reading, painting, hiking].
+                </p>
+            </div>
+        </section>
+
+        <section id="interests">
+            <div class="container">
+                <h2>Areas of Interest</h2>
+                <div class="interest-grid">
+                    <div class="interest-card">
+                        <h3>Psychology (B.A. Hons)</h3>
+                        <p>
+                            Currently in my 2nd year at Zakir Husain Delhi College. I am particularly
+                            interested in [Mention a specific area, e.g., 'Social Psychology', 
+                            'Cognitive Psychology', or 'Clinical Psychology'] and its applications.
+                        </p>
+                    </div>
+                    <div class="interest-card">
+                        <h3>German Language</h3>
+                        <p>
+                            Proficient in German [Mention your level if you wish, e.g., 'at a B1 level']. 
+                            I am eager to apply my language skills in a psychological or 
+                            international context, bridging communication gaps.
+                        </p>
+                    </div>
+                    <div class="interest-card">
+                        <h3>Cross-Cultural Studies</h3>
+                        <p>
+                            Fascinated by how cultural backgrounds influence perception, behavior, 
+                            and mental processes. I am always looking for opportunities to 
+                            explore this field further.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2>Gallery</h2>
+                <p>A collection of photos from my travels, college life, and interests.</p>
+                
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        
+                        <div class="slide">
+                            <img src="a.png" alt="Description of photo 1">
+                            <p class="slide-caption">This is a caption for the first photo.</p>
+                        </div>
+                        
+                        <div class="slide">
+                            <img src="b.png" alt="Descriptionof photo 2">
+                            <p class="slide-caption">A caption for the second photo. (e.g., "Zakir Husain College campus")</p>
+                        </div>
+                        
+                        <div class="slide">
+                            <img src="c.png"Description of photo 3">
+                            <p class="slide-caption">A caption for the third photo. (e.g., "Trip to Berlin")</p>
+                        </div>
+                        
+                        </div>
+                    
+                    <button class="slider-btn" id="prev-btn">&lt;</button>
+                    <button class="slider-btn" id="next-btn">&gt;</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>I'm always open to discussing new ideas, opportunities, or just to chat. Feel free to reach out!</p>
+                <a href="mailto:youremail@example.com" class="btn">Email Me</a>
+                <div class="social-links">
+                    <a href="#" target="_blank">LinkedIn</a>
+                    &bull;
+                    <a href="#" target="_blank">Twitter / X</a>
+                    &bull;
+                    <a href="#" target="_blank">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Himani Banga. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light-theme') {
+            body.classList.add('light-theme');
+            themeToggle.innerHTML = '<span class="icon">🌙</span> Light Theme';
+        } else {
+            body.classList.remove('light-theme'); 
+            themeToggle.innerHTML = '<span class="icon">☀️</span> Dark Theme';
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            if (body.classList.contains('light-theme')) {
+                themeToggle.innerHTML = '<span class="icon">🌙</span> Light Theme';
+                localStorage.setItem('theme', 'light-theme');
+            } else {
+                themeToggle.innerHTML = '<span class="icon">☀️</span> Dark Theme';
+                localStorage.setItem('theme', 'dark-theme');
+            }
+        });
+
+        // --- NEW: Gallery Slider Logic ---
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function updateSliderPosition() {
+            // Move the wrapper by 100% of the slide width for each index
+            sliderWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++; // Move to the next slide
+            } else {
+                currentIndex = 0; // Loop back to the first slide
+            }
+            updateSliderPosition();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--; // Move to the previous slide
+            } else {
+                currentIndex = totalSlides - 1; // Loop back to the last slide
+            }
+            updateSliderPosition();
+        });
+
+    </script>
+
+</body>
+</html>
